@@ -1,0 +1,133 @@
+/* 단꿈m 자주 묻는 질문 — 기본 스타일 (주 색상은 config.json의 primary_color) */
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --primary: #FF1E00;
+  --dark: #141414;
+  --primary-soft: color-mix(in srgb, var(--primary) 9%, white);
+  --gray-bg: #F3F3F4;
+  --text: #26282B;
+  --sub: #6B7079;
+  --line: #E9EBEE;
+  --bg: #F8F9FA;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); background: var(--bg);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px; line-height: 1.65; word-break: keep-all;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.wrap.narrow { max-width: 780px; }
+.muted { color: var(--sub); font-size: 14px; }
+
+/* 머리글 */
+.top { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.top-in { display: flex; align-items: center; gap: 16px; height: 62px; }
+.logo { font-size: 17px; white-space: nowrap; }
+.logo b { color: var(--dark); font-weight: 800; }
+.brand-pt { color: var(--primary); }
+.mini-search { flex: 1; max-width: 360px; margin-left: auto; }
+.mini-search input { width: 100%; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: inherit; font-size: 14px; }
+.home-link { margin-left: auto; font-size: 14px; color: var(--sub); white-space: nowrap; }
+.mini-search + .home-link { margin-left: 0; }
+.home-link:hover { color: var(--text); }
+
+/* 첫 화면 */
+.hero { background: var(--gray-bg); border-bottom: 1px solid var(--line); padding: 56px 0 48px; text-align: center; }
+.hero h1 { margin: 0 0 6px; font-size: 30px; font-weight: 800; color: var(--dark); }
+.hero p { margin: 0 0 24px; color: var(--sub); }
+.big-search { max-width: 620px; margin: 0 auto; }
+.big-search input {
+  width: 100%; height: 56px; padding: 0 22px; font: inherit; font-size: 17px;
+  border: 1px solid transparent; border-radius: 999px; background: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,.06); outline: none;
+}
+.big-search input:focus, .mini-search input:focus { border-color: var(--primary); }
+
+.block { margin: 36px 0; }
+.block h2 { font-size: 19px; margin: 0 0 14px; }
+.block h2.small { font-size: 16px; color: var(--sub); font-weight: 600; }
+
+/* TOP 박스 (가로 나열, 좁은 화면에서는 옆으로 밀어서 보기) */
+.top-cards { list-style: none; margin: 0; padding: 2px 2px 10px; display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 56px) / 5); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.top-cards li { scroll-snap-align: start; min-width: 0; }
+.top-card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s, transform .15s; }
+.top-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.thumb { aspect-ratio: 16 / 9; background: var(--gray-bg); display: grid; place-items: center; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-q { font-size: 34px; font-weight: 800; color: var(--primary); }
+.t-body { display: flex; gap: 8px; padding: 14px 16px 16px; font-size: 15px; line-height: 1.5; }
+.t-body em { font-style: normal; font-weight: 800; color: var(--primary); flex: none; }
+
+/* 분류 카드 */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.cat-card { display: flex; flex-direction: column; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .15s, transform .15s; }
+.cat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.cat-card h3 { margin: 0 0 6px; font-size: 17px; }
+.cat-card p { margin: 0 0 14px; color: var(--sub); font-size: 14px; flex: 1; }
+.cat-card span { font-size: 13px; color: var(--primary); font-weight: 600; }
+
+/* 질문 목록 */
+.q-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.q-list li + li { border-top: 1px solid var(--line); }
+.q-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
+.q-list a:hover { background: var(--bg); }
+.q-list i { font-style: normal; color: #B5BAC1; font-size: 20px; }
+.q-list small { display: block; color: var(--sub); font-size: 13px; margin-top: 2px; }
+.q-list .empty { padding: 20px; color: var(--sub); }
+
+.badge-new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; color: var(--primary); background: var(--primary-soft); vertical-align: 2px; }
+
+/* 분류·글 화면 */
+.crumb { margin-top: 28px; font-size: 14px; color: var(--sub); }
+.crumb a:hover { color: var(--text); }
+.page-head h1 { margin: 0 0 4px; font-size: 26px; }
+.page-head p { margin: 0; color: var(--sub); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a { padding: 7px 14px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+.chips a:hover { border-color: var(--primary); }
+
+.article { margin: 20px 0 36px; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.article h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.45; }
+.answer { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.answer p { margin: 0 0 14px; }
+.answer ul, .answer ol { margin: 0 0 14px; padding-left: 22px; }
+.answer li { margin: 4px 0; }
+.answer a { color: var(--primary); text-decoration: underline; }
+.answer img { display: block; max-width: 100%; height: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; }
+
+/* 문의 안내 */
+.help { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 40px 0 56px; padding: 26px 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.help h2 { margin: 0 0 4px; font-size: 17px; }
+.help p { margin: 0; color: var(--sub); font-size: 14px; }
+.btn-chat { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.btn-chat:hover { filter: brightness(.95); }
+.btn-line { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+
+/* 채팅 버튼(오른쪽 아래) — 채널톡 플러그인 키가 없을 때만 보입니다 */
+.chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 20; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.chat-fab svg { width: 26px; height: 26px; }
+
+.foot { background: var(--dark); color: #fff; padding: 28px 0; font-size: 14px; }
+.foot .muted { color: #9A9A9A; }
+.foot p { margin: 2px 0; }
+
+@media (max-width: 900px) {
+  .top-cards { grid-auto-columns: calc((100% - 28px) / 3); }
+}
+@media (max-width: 640px) {
+  .top-cards { grid-auto-columns: 62%; }
+  .top-in { height: auto; padding: 12px 20px; flex-wrap: wrap; gap: 10px; }
+  .mini-search { order: 3; max-width: none; flex-basis: 100%; }
+  .hero { padding: 40px 0 34px; }
+  .hero h1 { font-size: 24px; }
+  .article { padding: 22px; }
+  .help { flex-direction: column; align-items: flex-start; }
+}
