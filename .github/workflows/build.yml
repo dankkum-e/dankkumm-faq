@@ -1,0 +1,45 @@
+name: FAQ 페이지 반영
+
+on:
+  # 1) 깃허브 [Actions] 탭에서 [Run workflow] 버튼으로 바로 반영
+  workflow_dispatch:
+  # 2) 이 저장소의 파일(config.json, 이미지 등)을 고치면 자동 반영
+  push:
+    branches: [main]
+  # 3) 매시간 7분에 구글 시트 내용을 자동으로 다시 반영
+  schedule:
+    - cron: "7 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시트 읽어서 페이지 만들기
+        run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
